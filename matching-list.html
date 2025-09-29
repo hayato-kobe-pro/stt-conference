@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>マッチング相手を探す</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+    background: #f7f9fb;
+    color: #222;
+  }
+
+  header {
+    background: #1e4fa1;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* フィルター */
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    background: #fff;
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: #e5e7eb;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: #1e4fa1;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  /* 検索：横スクロールしない／下段に折り返す */
+  .search-bar {
+    display: flex;
+    flex-wrap: wrap;          /* ここで折り返し */
+    gap: 8px;                 /* 折り返し時の間隔 */
+    padding: 8px;
+    background: #e5e7eb;
+    overflow-x: hidden;       /* 念のため横スクロール抑止 */
+  }
+  .search-bar input {
+    flex: 1 1 220px;          /* 最低幅を確保しつつ折り返し */
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;       /* 片側角丸を廃止しても自然に見える */
+    font-size: 14px;
+  }
+  .search-bar button {
+    flex: 0 1 140px;          /* 狭い幅では次段に落ちる */
+    padding: 10px 14px;
+    background: #1e4fa1;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  /* 極小幅では両方とも横幅100%で縦積み */
+  @media (max-width: 480px) {
+    .search-bar input,
+    .search-bar button {
+      flex: 1 1 100%;
+    }
+  }
+
+  h2 {
+    font-size: 16px;
+    margin: 16px 12px 8px;
+  }
+
+  /* カードは1行に2つ並べる */
+  .card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 12px 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+
+  .card img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+
+  .card h3 {
+    margin: 4px 0;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .card p {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .card .desc {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0;
+  }
+
+  .card .tags {
+    font-size: 11px;
+    margin: 6px 0;
+    color: #1e4fa1;
+  }
+
+  .card button {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #1e4fa1;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+  <header>マッチング相手を探す</header>
+
+  <!-- フィルタリング -->
+  <div class="filters">
+    <div class="chip active">おすすめ</div>
+    <div class="chip">新着</div>
+    <div class="chip">出展者</div>
+    <div class="chip">来場者</div>
+    <div class="chip">スタートアップ</div>
+    <div class="chip">VC/投資家</div>
+    <div class="chip">海外参加者</div>
+  </div>
+
+  <!-- 検索（スマホで折り返し＆横スクロール無し） -->
+  <div class="search-bar">
+    <input type="text" placeholder="会社名・氏名・キーワードで検索" />
+    <button>検索</button>
+  </div>
+
+  <h2>QR名刺交換</h2>
+  <div class="card-list">
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnClvbvpWglnoPEuyAevzzZM8SgBJ7GnvSgw&s" alt="プロフィール写真">
+      <h3>山田太郎</h3>
+      <p>電通ライブ株式会社</p>
+      <p class="desc">eventosの営業部長をしております。お気軽にお声がけください！</p>
+      <p class="tags">#eventos #EventDX</p>
+      <button>話しかける</button>
+    </div>
+    <div class="card">
+      <img src="./hSQHrXRs_400x400.jpg" alt="プロフィール写真">
+      <h3>Exhibitor Sample</h3>
+      <p>Sample Inc.</p>
+      <p class="desc">プロダクトの共同開発パートナーを募集中です。会話しましょう</p>
+      <p class="tags">#AI #Hardware</p>
+      <button>話しかける</button>
+    </div>
+  </div>
+
+  <h2>出展社</h2>
+  <div class="card-list">
+    <div class="card">
+      <img src="./1024x1024.jpg" alt="プロフィール写真">
+      <h3>Jane Smith</h3>
+      <p>ABC Capital</p>
+      <p class="desc">投資家として参加しています。新規事業に関心があります。</p>
+      <p class="tags">#VC #海外</p>
+      <button>話しかける</button>
+    </div>
+    <div class="card">
+      <img src="2ff8e64cbdafd0f33f72cc27cc04b47c_logo_480x480.png" alt="プロフィール写真">
+      <h3>Taro Suzuki</h3>
+      <p>XYZ Startup</p>
+      <p class="desc">都市モビリティのSaaSを開発中。PoCパートナー募集中。</p>
+      <p class="tags">#Mobility #SaaS</p>
+      <button>話しかける</button>
+    </div>
+  </div>
+</body>
+</html>

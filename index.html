@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SusHi Tech-like Mobile UI</title>
+  <style>
+    :root {
+      --bg: #000;
+      --card: #121212;
+      --text: #fff;
+      --muted: #b0b0b0;
+      --radius-xl: 16px;
+      --shadow: 0 4px 12px rgba(0,0,0,.5);
+      --gradient-1: linear-gradient(120deg, #5a5df0, #b44bff);
+      --gradient-2: linear-gradient(120deg, #ff5b7a, #ff8a4c);
+      --accent: #ff3b30;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg) !important;
+      color: var(--text);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+    }
+
+    .app {
+      min-height: 1000px;
+      display: grid;
+      place-items: start center;
+      padding: 12px;
+    }
+
+    .phone-frame { 
+      width: 100%;
+      max-width: 430px;
+    }
+
+    /* CTA cards */
+    .cta {
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 10px 0;
+      display: block;
+      min-height: 80px;
+    }
+    .cta.find { background: var(--gradient-1); }
+    .cta.fav { background: var(--gradient-2); }
+
+    .cta .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px; /* 小さめに調整 */
+      margin-bottom: 4px;
+    }
+    .cta .subtitle { font-size: 13px; opacity: .9; }
+    .cta .arrow {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    }
+
+    /* AI Navigator card */
+    .ai-card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin: 10px 0;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      min-height: 80px;
+    }
+    .ai-icon {
+      width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: #2e2e2e; color: var(--accent);
+    }
+    .ai-body .title { font-weight: 700; font-size: 17px; margin-bottom: 2px; }
+    .ai-body .desc { color: var(--muted); font-size: 13px; }
+
+    /* Section title */
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 20px 4px 10px;
+    }
+
+    /* Session card */
+    .session-card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin: 8px 0 20px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .chip {
+      background: #ffefef;
+      color: #ff3b30;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .time { font-weight: 600; color: #d1d5db; font-size: 12px; }
+
+    .session-title { font-size: 16px; font-weight: 700; margin: 8px 2px 4px; }
+    .session-desc { color: var(--muted); font-size: 13px; margin: 0 2px 8px; }
+
+    .avatars { display: flex; align-items: center; gap: 6px; }
+    .avatar { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .title, .session-title {
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="phone-frame">
+
+      <!-- CTA: Find Exhibitors -->
+      <a class="cta find" href="https://ffsales-demo.eventos.tokyo/uri/booth/660/14546/373737/">
+        <div class="title">Find Exhibitors</div>
+        <div class="subtitle">Startups, major companies, public institutions, and more are present at SusHi Tech!</div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- CTA: My Favorites -->
+      <a class="cta fav" href="#">
+        <div class="title">My Favorites</div>
+        <div class="subtitle">Keep track of the exhibitors you don’t want to miss and plan your visit.</div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- AI Navigator -->
+      <a class="ai-card" href="#">
+        <div class="ai-icon">★</div>
+        <div class="ai-body">
+          <div class="title">AI Navigator</div>
+          <div class="desc">Your personal assistant to create a tailor-made SusHi Tech experience!</div>
+        </div>
+        <div class="ai-open">→</div>
+      </a>
+
+      <!-- Sessions You Might Enjoy -->
+      <div class="section-title">Sessions You Might Enjoy</div>
+
+      <article class="session-card">
+        <div class="row">
+          <span class="chip">Stage One</span>
+          <span class="time">09:20 – 09:30 Wed, Jun 11</span>
+        </div>
+        <h3 class="session-title">SusHi Tech 2025: Welcome & Opening</h3>
+        <p class="session-desc">With a new year of innovation ahead, we are excited to kick off this 9th edition — a celebration…</p>
+        <div class="avatars">
+          <span class="avatar"><img alt="Speaker 1" src="https://picsum.photos/seed/s1/80"/></span>
+          <span class="avatar"><img alt="Speaker 2" src="https://picsum.photos/seed/s2/80"/></span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+</body>
+</html>

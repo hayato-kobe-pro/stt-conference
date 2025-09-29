@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>テーマ・技術アンケート（カテゴリ別）</title>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #121a2a;
+      --muted: #aab3c5;
+      --text: #eaf0ff;
+      --brand: #6aa6ff;
+      --ring: #2a66ff33;
+
+      --ai: #6aa6ff;         /* 🤖 AI */
+      --env: #5bd1a5;        /* 🌱 環境 */
+      --mob: #ffc36a;        /* 🚗 モビリティ */
+    }
+
+    /* Reset-ish */
+    *{ box-sizing: border-box; }
+    body{
+      margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6; color:var(--text); background: radial-gradient(1000px 600px at 20% -20%, #1b2640 0%, transparent 60%), var(--bg);
+    }
+    a{ color: var(--brand); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      display:grid; grid-template-columns: 280px 1fr; gap:24px; width:min(1100px, 92vw); margin:32px auto; align-items:start;
+    }
+    @media (max-width: 900px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar */
+    .toc{
+      position: sticky; top:20px; background: linear-gradient(180deg, #121a2a, #0f1726);
+      border:1px solid #24304a; border-radius:16px; padding:16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .toc h2{ font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#9fb3d9; margin:0 0 12px; }
+    .toc a{ display:block; padding:10px 12px; border-radius:10px; color:#cfe0ff; }
+    .toc a + a{ margin-top:6px; }
+    .toc a:hover{ background:#1b2741; }
+    .toc small{ display:block; margin-top:12px; color:var(--muted); }
+
+    /* Main card */
+    .card{
+      background: linear-gradient(180deg, #11192b, #0d1423);
+      border:1px solid #24304a; border-radius:18px; padding:20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    header{ margin-bottom:18px; }
+    h1{ font-size: clamp(20px, 2.4vw, 28px); margin:0; }
+    .lead{ color:var(--muted); margin:8px 0 0; }
+
+    /* Form */
+    form{ display:grid; gap:22px; }
+    .section{
+      padding:16px; border:1px solid #24304a; border-radius:14px; background: #0f182b;
+    }
+    .section h3{
+      margin:0 0 12px; font-size:18px; display:flex; align-items:center; gap:.5rem;
+    }
+    .badge{
+      font-size:12px; padding:.15rem .5rem; border:1px solid #2a3b61; border-radius:999px; color:#b9c8e6; background:#101a30;
+    }
+
+    /* Fieldset groups */
+    fieldset{
+      margin:0; border:1px dashed #2a3b61; border-radius:12px; padding:12px;
+    }
+    legend{
+      padding:0 8px; color:#cfe0ff; font-weight:600;
+    }
+
+    .grid{
+      display:grid; gap:10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 900px){ .grid{ grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px){ .grid{ grid-template-columns: 1fr; } }
+
+    .opt{
+      display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid #223355; border-radius:10px; background:#0b1426;
+    }
+    .opt:hover{ border-color:#2f4a7c; background:#0f1830; }
+
+    input[type="checkbox"], input[type="radio"]{
+      width:20px; height:20px; margin-top:2px; flex:0 0 auto;
+    }
+
+    /* Accent color per category */
+    .ai  input{ accent-color: var(--ai); }
+    .env input{ accent-color: var(--env); }
+    .mob input{ accent-color: var(--mob); }
+
+    /* Inputs */
+    .row{ display:grid; gap:12px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px){ .row{ grid-template-columns: 1fr; } }
+    label{ display:block; font-weight:600; margin-bottom:6px; }
+    input[type="text"], input[type="email"], textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #253454; background:#0a1326; color:var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, textarea:focus{
+      border-color: var(--brand); box-shadow: 0 0 0 6px var(--ring);
+    }
+    textarea{ min-height:120px; resize: vertical; }
+
+    .note{ color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    /* Submit */
+    .actions{ display:flex; gap:12px; align-items:center; justify-content:flex-end; }
+    .btn{
+      appearance:none; border:none; border-radius:999px; padding:12px 18px; font-weight:700; cursor:pointer;
+      background: linear-gradient(180deg, #2a66ff, #1746cc); color:white; box-shadow: 0 10px 22px #1746cc55;
+    }
+    .btn:hover{ filter: brightness(1.05); }
+    .btn:active{ transform: translateY(1px); }
+    .ghost{ background: transparent; border:1px solid #2a3b61; color:#cfe0ff; box-shadow:none; }
+    .ghost:hover{ background:#132040; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 左：アンカー付き目次 -->
+    <aside class="toc" aria-label="セクション案内">
+      <h2>セクション</h2>
+      <a href="#basic">基本情報</a>
+      <a href="#ai">AI</a>
+      <a href="#env">環境</a>
+      <a href="#mob">モビリティ</a>
+      <a href="#free">自由記述</a>
+      <small>※複数選択可の設問はチェックボックスで構成しています。</small>
+    </aside>
+
+    <!-- 右：フォーム本体 -->
+    <main class="card">
+      <header>
+        <h1>テーマ・技術アンケート（カテゴリ別）</h1>
+        <p class="lead">カテゴリごとに該当するテーマ・技術をお選びください（複数選択可）。</p>
+      </header>
+
+      <form action="#" method="post" novalidate>
+        <!-- 基本情報 -->
+        <section class="section" id="basic" aria-labelledby="basic-title">
+          <h3 id="basic-title">基本情報 <span class="badge">Required</span></h3>
+          <div class="row">
+            <div>
+              <label for="name">お名前</label>
+              <input id="name" name="name" type="text" required placeholder="山田 太郎" />
+            </div>
+            <div>
+              <label for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" required placeholder="taro@example.com" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="company">所属／会社名 <span class="badge">任意</span></label>
+              <input id="company" name="company" type="text" placeholder="（任意）株式会社○○" />
+            </div>
+            <div>
+              <label for="role">役職 <span class="badge">任意</span></label>
+              <input id="role" name="role" type="text" placeholder="（任意）部長 / PM など" />
+            </div>
+          </div>
+        </section>
+
+        <!-- AI -->
+        <section class="section ai" id="ai" aria-labelledby="ai-title">
+          <h3 id="ai-title">🤖 AI <span class="badge">複数選択可</span></h3>
+          <fieldset>
+            <legend>AI カテゴリ</legend>
+            <div class="grid">
+              <label class="opt"><input type="checkbox" name="ai" value="生成AI"> <span>生成AI（GenAI）</span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="機械学習"> <span>機械学習（ML）</span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="MLOps"> <span>MLOps／モデル運用</span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="データ分析"> <span>データ分析／アナリティクス</span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="音声画像認識"> <span>音声認識／画像認識</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div>
+              <label for="ai-other">AI：その他（任意）</label>
+              <input id="ai-other" name="ai_other" type="text" placeholder="自由入力（例：RAG、ファインチューニング等）" />
+              <p class="note">※「その他」を入力すると追加メモとして保存されます。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 環境 -->
+        <section class="section env" id="env" aria-labelledby="env-title">
+          <h3 id="env-title">🌱 環境 <span class="badge">複数選択可</span></h3>
+          <fieldset>
+            <legend>環境 カテゴリ</legend>
+            <div class="grid">
+              <label class="opt"><input type="checkbox" name="env" value="再エネ"> <span>再生可能エネルギー</span></label>
+              <label class="opt"><input type="checkbox" name="env" value="CN"> <span>カーボンニュートラル</span></label>
+              <label class="opt"><input type="checkbox" name="env" value="EVインフラ"> <span>EVインフラ</span></label>
+              <label class="opt"><input type="checkbox" name="env" value="循環経済"> <span>サーキュラーエコノミー</span></label>
+              <label class="opt"><input type="checkbox" name="env" value="脱プラ"> <span>脱プラスチック</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div>
+              <label for="env-other">環境：その他（任意）</label>
+              <input id="env-other" name="env_other" type="text" placeholder="自由入力（例：RE100、水素サプライチェーン等）" />
+            </div>
+          </div>
+        </section>
+
+        <!-- モビリティ -->
+        <section class="section mob" id="mob" aria-labelledby="mob-title">
+          <h3 id="mob-title">🚗 モビリティ <span class="badge">複数選択可</span></h3>
+          <fieldset>
+            <legend>モビリティ カテゴリ</legend>
+            <div class="grid">
+              <label class="opt"><input type="checkbox" name="mob" value="自動運転"> <span>自動運転</span></label>
+              <label class="opt"><input type="checkbox" name="mob" value="MaaS"> <span>MaaS</span></label>
+              <label class="opt"><input type="checkbox" name="mob" value="V2X"> <span>V2X／コネクテッドカー</span></label>
+              <label class="opt"><input type="checkbox" name="mob" value="ラストワンマイル"> <span>ラストワンマイル</span></label>
+              <label class="opt"><input type="checkbox" name="mob" value="次世代交通"> <span>次世代交通計画</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div>
+              <label for="mob-other">モビリティ：その他（任意）</label>
+              <input id="mob-other" name="mob_other" type="text" placeholder="自由入力（例：空飛ぶクルマ、ロボタクシー等）" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 自由記述 -->
+        <section class="section" id="free" aria-labelledby="free-title">
+          <h3 id="free-title">自由記述 <span class="badge">任意</span></h3>
+          <label for="free-text">補足・ご要望</label>
+          <textarea id="free-text" name="free_text" placeholder="例）具体的な導入予定、課題、相談したいテーマなど"></textarea>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">先頭へ</button>
+          <button type="submit" class="btn">送信する</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
